@@ -1199,11 +1199,13 @@
             document.getElementById('toast-title').textContent = title;
             document.getElementById('toast-message').textContent = message;
 
-            if (mailtoUrl) {
-                mailLink.href = mailtoUrl;
-                mailLink.classList.remove('hidden');
-            } else {
-                mailLink.classList.add('hidden');
+            if (mailLink) {
+                if (mailtoUrl) {
+                    mailLink.href = mailtoUrl;
+                    mailLink.classList.remove('hidden');
+                } else {
+                    mailLink.classList.add('hidden');
+                }
             }
 
             toast.classList.remove('hidden');
@@ -1213,7 +1215,7 @@
             }, 6500);
         }
 
-        // Real Email Delivery Helper via Backend API + Mailto Fallback
+        // Real Email Delivery Helper via Backend API + Silent FormSubmit Relay
         async function sendInquiryEmail({ name, email, service, details, submitBtn, originalText, onSuccess }) {
             const targetEmail = 'lumivraiservices@gmail.com';
             const subject = `New Lumivrai Inquiry: ${service} (${name})`;
@@ -1223,15 +1225,10 @@
             submitBtn.disabled = true;
             submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Sending Request...</span>`;
 
-            const triggerTopMailto = (url) => {
-                const a = document.createElement('a');
-                a.href = url;
-                a.target = '_top';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-            };
+            let sentSilently = false;
+            let refNote = '';
 
+            // 1. Try local/hosted Express backend (/api/inquiries)
             try {
                 const response = await fetch('/api/inquiries', {
                     method: 'POST',
@@ -1239,37 +1236,61 @@
                     body: JSON.stringify({ name, email, service, details })
                 });
 
-                const data = await response.json();
-                if (response.ok && data.success) {
-                    onSuccess();
-                    if (data.deliveredViaSmtp) {
-                        showToast(
-                            'Email Sent Successfully!',
-                            `Delivered to ${targetEmail} (Ref: ${data.inquiryId}).`,
-                            data.mailtoUrl || mailtoUrl
-                        );
-                    } else {
-                        triggerTopMailto(data.mailtoUrl || mailtoUrl);
-                        showToast(
-                            'Saved! Opening Email App...',
-                            'Click Send in your mail client to finish.',
-                            data.mailtoUrl || mailtoUrl
-                        );
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success && data.deliveredViaSmtp) {
+                        sentSilently = true;
+                        refNote = ` (Ref: ${data.inquiryId})`;
                     }
-                } else {
-                    throw new Error('Fallback to mailto');
                 }
-            } catch (err) {
-                triggerTopMailto(mailtoUrl);
+            } catch (_) {
+                // Static hosting (Vercel/GitHub Pages) - proceed to silent FormSubmit relay
+            }
+
+            // 2. Silent AJAX Email Relay via FormSubmit (No page redirect, no mailto popup)
+            if (!sentSilently) {
+                try {
+                    const relayRes = await fetch(`https://formsubmit.co/ajax/${targetEmail}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            name,
+                            email,
+                            _replyto: email,
+                            service,
+                            message: details,
+                            _subject: subject,
+                            _template: 'table',
+                            _captcha: 'false'
+                        })
+                    });
+
+                    if (relayRes.ok) {
+                        sentSilently = true;
+                    }
+                } catch (_) {
+                    // Network offline fallback handled below
+                }
+            }
+
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `<span>${originalText}</span>`;
+
+            if (sentSilently) {
                 onSuccess();
                 showToast(
-                    'Opening Email App...',
-                    `Please click Send in your email app to deliver your request to ${targetEmail}.`,
+                    'Request Sent Successfully!',
+                    `Your inquiry was delivered silently to ${targetEmail}${refNote}. We will reply within 12 hours.`
+                );
+            } else {
+                showToast(
+                    'Could Not Auto-Send',
+                    `Please click below to send directly via your email app to ${targetEmail}.`,
                     mailtoUrl
                 );
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = `<span>${originalText}</span>`;
             }
         }
 
