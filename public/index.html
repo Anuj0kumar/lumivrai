@@ -39,14 +39,23 @@
                         }
                     },
                     boxShadow: {
-                        'editorial': '0 16px 40px -10px rgba(30, 34, 42, 0.12)',
-                        'card-hover': '0 22px 48px -12px rgba(30, 34, 42, 0.18)',
+                        'editorial': '0 18px 42px -10px rgba(15, 23, 42, 0.16), 0 4px 12px -2px rgba(15, 23, 42, 0.08)',
+                        'card-hover': '0 24px 50px -12px rgba(15, 23, 42, 0.24), 0 8px 18px -4px rgba(15, 23, 42, 0.12)',
                     }
                 }
             }
         }
     </script>
     <style>
+        /* Crisp Grey Border & Layered Elevation Utility for Components */
+        .component-card {
+            border: 1.5px solid rgba(148, 163, 184, 0.65) !important;
+            box-shadow: 0 18px 40px -10px rgba(15, 23, 42, 0.16), 0 4px 12px -2px rgba(15, 23, 42, 0.08) !important;
+        }
+        .component-card:hover {
+            border-color: rgba(100, 116, 139, 0.85) !important;
+            box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.22), 0 8px 18px -4px rgba(15, 23, 42, 0.12) !important;
+        }
         /* High-Resolution Royal Navy & Ivory Botanical Tapestry Background */
         .tapestry-bg {
             background-color: #f7f0e2;
@@ -68,6 +77,73 @@
                 border-right-width: 6px;
             }
         }
+
+        /* Royal Gold Trident Crown Logo & Animated Yellow Lightning Effects */
+        .trident-logo-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+        }
+        .trident-svg {
+            transition: filter 0.35s ease, transform 0.35s ease;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+        }
+        .logo-group:hover .trident-svg {
+            transform: translateY(-1px) scale(1.06);
+            filter: drop-shadow(0 0 8px rgba(255, 215, 64, 0.95)) drop-shadow(0 0 18px rgba(255, 179, 0, 0.75));
+        }
+        .trident-hover-aura {
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+        .logo-group:hover .trident-hover-aura {
+            opacity: 1;
+        }
+        .lightning-bolt {
+            opacity: 0;
+            stroke-dasharray: 90;
+            stroke-dashoffset: 90;
+            transition: opacity 0.2s ease;
+        }
+        .logo-group:hover .lightning-bolt-1 {
+            opacity: 1;
+            animation: crackleSurge1 0.85s infinite linear;
+        }
+        .logo-group:hover .lightning-bolt-2 {
+            opacity: 1;
+            animation: crackleSurge2 1.05s infinite linear 0.2s;
+        }
+        .logo-group:hover .lightning-bolt-3 {
+            opacity: 1;
+            animation: crackleSurge3 0.75s infinite linear 0.1s;
+        }
+        .logo-group:hover .lightning-spark {
+            animation: sparkTwinkle 0.7s infinite alternate ease-in-out;
+        }
+        @keyframes crackleSurge1 {
+            0% { stroke-dashoffset: 90; opacity: 0.2; }
+            25% { stroke-dashoffset: 35; opacity: 1; }
+            50% { stroke-dashoffset: 0; opacity: 0.9; }
+            75% { stroke-dashoffset: -45; opacity: 1; }
+            100% { stroke-dashoffset: -90; opacity: 0.15; }
+        }
+        @keyframes crackleSurge2 {
+            0% { stroke-dashoffset: -90; opacity: 0.15; }
+            30% { stroke-dashoffset: -25; opacity: 1; }
+            65% { stroke-dashoffset: 30; opacity: 0.85; }
+            100% { stroke-dashoffset: 90; opacity: 0.2; }
+        }
+        @keyframes crackleSurge3 {
+            0%, 100% { opacity: 0.25; transform: scale(0.97); }
+            45% { opacity: 1; transform: scale(1.04); }
+            70% { opacity: 0.5; transform: scale(1); }
+        }
+        @keyframes sparkTwinkle {
+            0% { opacity: 0.2; transform: scale(0.7); }
+            100% { opacity: 1; transform: scale(1.35); }
+        }
     </style>
 </head>
 <body class="font-sans text-editorial-ink tapestry-bg tapestry-frame-border antialiased selection:bg-editorial-coral selection:text-white overflow-x-hidden">
@@ -76,13 +152,88 @@
     <header class="sticky top-0 z-40 bg-[#091d36]/95 text-white backdrop-blur-md border-b-2 border-[#c8b99c]/40 shadow-md">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
             <div class="flex justify-between items-center h-24">
-                <!-- Minimalist Overlapping Circle Logo (Inspired by Reference) -->
-                <a href="#" class="flex items-center space-x-3.5 group">
-                    <div class="relative flex items-center">
-                        <span class="w-7 h-7 rounded-full bg-[#f7f0e2] inline-block transition-transform group-hover:-translate-x-0.5"></span>
-                        <span class="w-7 h-7 rounded-full border-2 border-[#f7f0e2] bg-[#183a61] -ml-3 inline-block transition-transform group-hover:translate-x-0.5"></span>
+                <!-- Royal Gold & Teal Trident Crown Logo (Normal & Animated Lightning Hover) -->
+                <a href="#" class="logo-group flex items-center space-x-3 group py-1.5 transition-all duration-300">
+                    <div class="trident-logo-wrap w-12 h-12">
+                        <!-- Radial Golden Glow Behind Trident on Hover -->
+                        <span class="trident-hover-aura absolute inset-0 rounded-full bg-amber-400/25 blur-md pointer-events-none"></span>
+
+                        <svg viewBox="0 0 80 84" fill="none" xmlns="http://www.w3.org/2000/svg" class="trident-svg w-11 h-12 overflow-visible">
+                            <defs>
+                                <!-- Antique Metallic Gold Gradient (Normal) -->
+                                <linearGradient id="tridentGold" x1="12" y1="6" x2="68" y2="78" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FFF0A8"/>
+                                    <stop offset="30%" stop-color="#E6B64E"/>
+                                    <stop offset="65%" stop-color="#B98324"/>
+                                    <stop offset="100%" stop-color="#F6D365"/>
+                                </linearGradient>
+                                <!-- Deep Teal-Emerald Inlay Core (Matches Reference Image) -->
+                                <linearGradient id="tridentTeal" x1="40" y1="10" x2="40" y2="76" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#35686A"/>
+                                    <stop offset="50%" stop-color="#1E4246"/>
+                                    <stop offset="100%" stop-color="#122B30"/>
+                                </linearGradient>
+                                <!-- Radiant Electric Gold Overlay (On Hover) -->
+                                <linearGradient id="tridentHoverGlow" x1="15" y1="5" x2="65" y2="75" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FFFBE0"/>
+                                    <stop offset="45%" stop-color="#FFD54F"/>
+                                    <stop offset="100%" stop-color="#FF9800"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Upper Trident Crown (Outer Golden Metallic Frame) -->
+                            <!-- Center Tall Spearhead -->
+                            <path d="M40 4 L47.5 23 L43.5 21.5 L43.5 53 L36.5 53 L36.5 21.5 L32.5 23 Z" fill="url(#tridentGold)" stroke="#704B0E" stroke-width="0.9" stroke-linejoin="round"/>
+                            <!-- Center Spear Teal Inlay -->
+                            <path d="M40 9.5 L44.2 20.2 L41.5 19.4 L41.5 51 L38.5 51 L38.5 19.4 L35.8 20.2 Z" fill="url(#tridentTeal)"/>
+                            <line x1="40" y1="8" x2="40" y2="52" stroke="#FFF3B0" stroke-width="0.9" opacity="0.85"/>
+
+                            <!-- Left & Right Curved Prongs + Ornate Crossbar Collar -->
+                            <path d="M17 15 L23.5 31 L20.5 30.5 C20.5 41 26.5 46.5 36.5 47.5 L36.5 53 C28 53 23 56 21 59.5 C20.5 53.5 16.5 49.5 11.5 47.5 C14.5 43.5 16 37 15.5 29.5 L12.5 31 Z" fill="url(#tridentGold)" stroke="#704B0E" stroke-width="0.9" stroke-linejoin="round"/>
+                            <path d="M63 15 L56.5 31 L59.5 30.5 C59.5 41 53.5 46.5 43.5 47.5 L43.5 53 C52 53 57 56 59 59.5 C59.5 53.5 63.5 49.5 68.5 47.5 C65.5 43.5 64 37 64.5 29.5 L67.5 31 Z" fill="url(#tridentGold)" stroke="#704B0E" stroke-width="0.9" stroke-linejoin="round"/>
+
+                            <!-- Teal Inlay Inside Curved Prongs -->
+                            <path d="M17 20 L20.5 29.2 L18.5 29 C18.5 42.5 25.5 49 36.5 49.5 L36.5 51.3 C24.5 51 17 44 17 29.5 L15 29.8 Z" fill="url(#tridentTeal)"/>
+                            <path d="M63 20 L59.5 29.2 L61.5 29 C61.5 42.5 54.5 49 43.5 49.5 L43.5 51.3 C55.5 51 63 44 63 29.5 L65 29.8 Z" fill="url(#tridentTeal)"/>
+
+                            <!-- Upper Neck Collar Finial (Top Shaft Accent Only) -->
+                            <path d="M35 53 L45 53 L43.5 59 L46 62.5 L40 76 L34 62.5 L36.5 59 Z" fill="url(#tridentGold)" stroke="#704B0E" stroke-width="0.9" stroke-linejoin="round"/>
+                            <path d="M38 54.5 L42 54.5 L41.2 59.5 L42.8 62.2 L40 71 L37.2 62.2 L38.8 59.5 Z" fill="url(#tridentTeal)"/>
+
+                            <!-- Hover Golden Radiance Overlay -->
+                            <g class="trident-hover-aura" style="mix-blend-mode: screen;">
+                                <path d="M40 4 L47.5 23 L43.5 21.5 L43.5 53 L36.5 53 L36.5 21.5 L32.5 23 Z" fill="url(#tridentHoverGlow)" opacity="0.75"/>
+                                <path d="M17 15 L23.5 31 L20.5 30.5 C20.5 41 26.5 46.5 36.5 47.5 L36.5 53 C28 53 23 56 21 59.5 C20.5 53.5 16.5 49.5 11.5 47.5 C14.5 43.5 16 37 15.5 29.5 L12.5 31 Z" fill="url(#tridentHoverGlow)" opacity="0.7"/>
+                                <path d="M63 15 L56.5 31 L59.5 30.5 C59.5 41 53.5 46.5 43.5 47.5 L43.5 53 C52 53 57 56 59 59.5 C59.5 53.5 63.5 49.5 68.5 47.5 C65.5 43.5 64 37 64.5 29.5 L67.5 31 Z" fill="url(#tridentHoverGlow)" opacity="0.7"/>
+                                <path d="M35 53 L45 53 L43.5 59 L46 62.5 L40 76 L34 62.5 L36.5 59 Z" fill="url(#tridentHoverGlow)" opacity="0.75"/>
+                            </g>
+
+                            <!-- Animated Yellow Crackling Lightning Arcs (Active on Hover) -->
+                            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <!-- Main Diagonal Lightning Surge -->
+                                <path class="lightning-bolt lightning-bolt-1" d="M36 2 L28 16 L34 22 L19 36 L27 45 L14 55" stroke="#FFF59D" stroke-width="1.7"/>
+                                <path class="lightning-bolt lightning-bolt-1" d="M36 2 L28 16 L34 22 L19 36 L27 45 L14 55" stroke="#FFC107" stroke-width="3.2" opacity="0.45"/>
+
+                                <!-- Right Crown Crackling Arc -->
+                                <path class="lightning-bolt lightning-bolt-2" d="M45 6 L55 19 L49 26 L66 37 L57 47 L67 57" stroke="#FFF9C4" stroke-width="1.6"/>
+                                <path class="lightning-bolt lightning-bolt-2" d="M45 6 L55 19 L49 26 L66 37 L57 47 L67 57" stroke="#FFB300" stroke-width="3" opacity="0.45"/>
+
+                                <!-- Inner Prong-to-Prong Electric Bridge -->
+                                <path class="lightning-bolt lightning-bolt-3" d="M18 26 L27 31 L33 25 L40 32 L48 25 L54 31 L62 26" stroke="#FFFDE7" stroke-width="1.4"/>
+
+                                <!-- Glowing Energy Sparks -->
+                                <circle class="lightning-bolt lightning-spark" cx="13" cy="22" r="1.4" fill="#FFF59D"/>
+                                <circle class="lightning-bolt lightning-spark" cx="68" cy="24" r="1.5" fill="#FFD54F"/>
+                                <circle class="lightning-bolt lightning-spark" cx="25" cy="60" r="1.3" fill="#FFF59D"/>
+                                <circle class="lightning-bolt lightning-spark" cx="56" cy="62" r="1.4" fill="#FFD54F"/>
+                                <circle class="lightning-bolt lightning-spark" cx="40" cy="1" r="1.6" fill="#FFFDE7"/>
+                            </g>
+                        </svg>
                     </div>
-                    <span class="font-serif text-2xl font-bold tracking-tight text-[#f7f0e2]">Lumivrai</span>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-2xl font-bold tracking-tight text-[#f7f0e2] group-hover:text-amber-200 transition-colors">Lumivrai</span>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-amber-300/80 font-semibold -mt-1">AI &amp; Security</span>
+                    </div>
                 </a>
 
                 <!-- Clean Centered/Right Navigation -->
@@ -128,7 +279,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
                 
                 <!-- Left Editorial Typography & Direct CTA Buttons -->
-                <div class="lg:col-span-6 space-y-7 bg-[#f7f0e2]/88 backdrop-blur-md p-7 sm:p-10 rounded-3xl border border-[#16375c]/15 shadow-editorial">
+                <div class="lg:col-span-6 space-y-7 bg-[#f7f0e2]/92 backdrop-blur-md p-7 sm:p-10 rounded-3xl component-card">
                     <h1 class="font-serif text-5xl sm:text-6xl lg:text-[64px] font-normal text-editorial-ink leading-[1.12] tracking-tight">
                         All-in-<span class="inline-block bg-editorial-coral text-white px-3.5 py-0.5 leading-none">one</span><br>
                         tech studio
@@ -155,7 +306,7 @@
 
                 <!-- Right Editorial Line-Art & Pastel Vector Illustration -->
                 <div class="lg:col-span-6 flex justify-center lg:justify-end">
-                    <div class="w-full max-w-[620px] bg-white/85 backdrop-blur-md p-4 sm:p-6 rounded-3xl border border-[#16375c]/15 shadow-editorial">
+                    <div class="w-full max-w-[620px] bg-white/92 backdrop-blur-md p-4 sm:p-6 rounded-3xl component-card">
                         <svg viewBox="0 0 640 450" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-xs">
                             <!-- Soft Lavender-Periwinkle Organic Backdrop Blob -->
                             <path d="M120 140C95 85 165 40 230 68C285 92 315 110 385 95C465 78 555 115 570 195C585 275 530 340 445 352C350 365 255 362 175 340C95 318 65 255 85 205C98 172 132 166 120 140Z" fill="#DCE0F9" opacity="0.72"/>
@@ -396,7 +547,7 @@
 
             <!-- Bottom Hero Row: Option 4 - Interactive Instant Scope & Sprint Estimator -->
             <div id="workflow" class="scroll-mt-28 mt-20 lg:mt-28">
-                <div class="bg-white rounded-3xl p-8 sm:p-11 lg:p-14 border border-black/5 shadow-editorial relative overflow-hidden">
+                <div class="bg-white rounded-3xl p-8 sm:p-11 lg:p-14 component-card relative overflow-hidden">
                     <!-- Subtle Editorial Accent Dots -->
                     <span class="hidden sm:block absolute top-6 right-8 w-3.5 h-3.5 rounded-full bg-editorial-yellow"></span>
                     <span class="hidden sm:block absolute bottom-6 right-14 w-2.5 h-2.5 rounded-full bg-editorial-coral"></span>
@@ -451,7 +602,7 @@
                             <!-- Step 2: Select Project Scale -->
                             <div class="space-y-2.5">
                                 <label class="block text-xs font-bold uppercase tracking-wider text-editorial-muted">2. Project Size / Urgency</label>
-                                <div class="inline-flex flex-wrap gap-2 p-1.5 bg-editorial-canvas rounded-xl border border-black/5">
+                                <div class="inline-flex flex-wrap gap-2 p-1.5 bg-editorial-canvas rounded-xl border border-slate-300 shadow-xs">
                                     <button type="button" onclick="selectScopeSize('quick')" data-scope-size="quick" class="scope-size-btn px-4 py-2 rounded-lg text-sm font-semibold text-editorial-muted hover:text-editorial-ink transition cursor-pointer">
                                         Quick Fix / Patch
                                     </button>
@@ -467,8 +618,8 @@
 
                         <!-- Right: Dynamic Live Scope & Deliverables Card -->
                         <div class="lg:col-span-6">
-                            <div class="bg-editorial-canvas rounded-2xl p-7 sm:p-9 border border-black/5 space-y-6">
-                                <div class="flex flex-wrap items-start justify-between gap-4 border-b border-black/10 pb-5">
+                            <div class="bg-editorial-canvas rounded-2xl p-7 sm:p-9 border border-slate-300 shadow-md space-y-6">
+                                <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-300 pb-5">
                                     <div>
                                         <span id="scope-badge" class="inline-block px-3 py-1 rounded-md bg-rose-100 text-editorial-coral text-xs font-bold uppercase tracking-wide">
                                             Web Engineering
@@ -518,7 +669,7 @@
         <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
             
             <!-- Section Header -->
-            <div class="text-center max-w-3xl mx-auto mb-16 bg-[#f7f0e2]/92 backdrop-blur-md p-7 sm:p-9 rounded-3xl border border-[#16375c]/15 shadow-editorial">
+            <div class="text-center max-w-3xl mx-auto mb-16 bg-[#f7f0e2]/95 backdrop-blur-md p-7 sm:p-9 rounded-3xl component-card">
                 <span class="text-sm font-semibold uppercase tracking-widest text-editorial-coral">Our Capabilities</span>
                 <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-editorial-ink mt-3 leading-[1.35]">
                     Precision engineering for <span class="inline-block bg-editorial-yellow px-2.5 py-0.5 leading-none rounded-xs">modern</span> teams
@@ -528,7 +679,7 @@
                 </p>
 
                 <!-- Minimal Filter Pills -->
-                <div id="services-filters" class="scroll-mt-28 inline-flex flex-wrap justify-center gap-2.5 mt-8 p-2 bg-white rounded-xl border border-black/5 shadow-editorial">
+                <div id="services-filters" class="scroll-mt-28 inline-flex flex-wrap justify-center gap-2.5 mt-8 p-2 bg-white rounded-xl border border-slate-300 shadow-md">
                     <button onclick="filterServices('all')" class="filter-btn active px-5 py-2 rounded-lg text-sm sm:text-base font-medium bg-[#091d36] text-white transition cursor-pointer" data-filter="all">All Services</button>
                     <button onclick="filterServices('web')" class="filter-btn px-5 py-2 rounded-lg text-sm sm:text-base font-medium text-editorial-muted hover:text-editorial-ink transition cursor-pointer" data-filter="web">Website Fixes & UX</button>
                     <button onclick="filterServices('ai')" class="filter-btn px-5 py-2 rounded-lg text-sm sm:text-base font-medium text-editorial-muted hover:text-editorial-ink transition cursor-pointer" data-filter="ai">LLM & AI Solutions</button>
@@ -540,7 +691,7 @@
             <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 
                 <!-- Service 1: Website Fixes & Debugging -->
-                <div class="service-card bg-white rounded-2xl p-8 border border-slate-100 shadow-editorial hover:shadow-card-hover transition duration-300 flex flex-col justify-between group" data-category="web">
+                <div class="service-card bg-white rounded-2xl p-8 component-card transition duration-300 flex flex-col justify-between group" data-category="web">
                     <div>
                         <div class="w-14 h-14 rounded-full bg-rose-100/80 flex items-center justify-center mb-6">
                             <div class="w-10 h-10 rounded-full bg-editorial-coral text-white flex items-center justify-center text-base">
@@ -564,7 +715,7 @@
                 </div>
 
                 <!-- Service 2: Website Improvements & Performance -->
-                <div class="service-card bg-white rounded-2xl p-8 border border-slate-100 shadow-editorial hover:shadow-card-hover transition duration-300 flex flex-col justify-between group" data-category="web">
+                <div class="service-card bg-white rounded-2xl p-8 component-card transition duration-300 flex flex-col justify-between group" data-category="web">
                     <div>
                         <div class="w-14 h-14 rounded-full bg-amber-100/80 flex items-center justify-center mb-6">
                             <div class="w-10 h-10 rounded-full bg-editorial-yellow text-editorial-ink flex items-center justify-center text-base">
@@ -588,7 +739,7 @@
                 </div>
 
                 <!-- Service 3: Custom LLM Integration -->
-                <div class="service-card bg-white rounded-2xl p-8 border border-slate-100 shadow-editorial hover:shadow-card-hover transition duration-300 flex flex-col justify-between group" data-category="ai">
+                <div class="service-card bg-white rounded-2xl p-8 component-card transition duration-300 flex flex-col justify-between group" data-category="ai">
                     <div>
                         <div class="w-14 h-14 rounded-full bg-sky-100/80 flex items-center justify-center mb-6">
                             <div class="w-10 h-10 rounded-full bg-sky-400 text-white flex items-center justify-center text-base">
@@ -612,7 +763,7 @@
                 </div>
 
                 <!-- Service 4: End-to-End AI Solutions -->
-                <div class="service-card bg-white rounded-2xl p-8 border border-slate-100 shadow-editorial hover:shadow-card-hover transition duration-300 flex flex-col justify-between group" data-category="ai">
+                <div class="service-card bg-white rounded-2xl p-8 component-card transition duration-300 flex flex-col justify-between group" data-category="ai">
                     <div>
                         <div class="w-14 h-14 rounded-full bg-amber-100/80 flex items-center justify-center mb-6">
                             <div class="w-10 h-10 rounded-full bg-editorial-peach text-white flex items-center justify-center text-base">
@@ -636,7 +787,7 @@
                 </div>
 
                 <!-- Service 5: Application Security Analysis -->
-                <div id="security" class="scroll-mt-32 service-card bg-white rounded-2xl p-8 border border-slate-100 shadow-editorial hover:shadow-card-hover transition duration-300 flex flex-col justify-between group" data-category="security">
+                <div id="security" class="scroll-mt-32 service-card bg-white rounded-2xl p-8 component-card transition duration-300 flex flex-col justify-between group" data-category="security">
                     <div>
                         <div class="w-14 h-14 rounded-full bg-rose-100/80 flex items-center justify-center mb-6">
                             <div class="w-10 h-10 rounded-full bg-editorial-coral text-white flex items-center justify-center text-base">
@@ -660,7 +811,7 @@
                 </div>
 
                 <!-- Service 6: LLM Guardrails & Cloud Security -->
-                <div class="service-card bg-white rounded-2xl p-8 border border-slate-100 shadow-editorial hover:shadow-card-hover transition duration-300 flex flex-col justify-between group" data-category="security">
+                <div class="service-card bg-white rounded-2xl p-8 component-card transition duration-300 flex flex-col justify-between group" data-category="security">
                     <div>
                         <div class="w-14 h-14 rounded-full bg-emerald-100/80 flex items-center justify-center mb-6">
                             <div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center text-base">
@@ -694,30 +845,30 @@
                 
                 <!-- Left Editorial Stats & Principles Card -->
                 <div class="lg:col-span-6">
-                    <div class="bg-[#f7f0e2]/92 backdrop-blur-md rounded-3xl p-8 sm:p-11 border border-[#16375c]/15 shadow-editorial relative">
+                    <div class="bg-[#f7f0e2]/95 backdrop-blur-md rounded-3xl p-8 sm:p-11 component-card relative">
                         <span class="absolute -top-3.5 -right-3.5 w-8 h-8 rounded-full bg-editorial-yellow shadow-sm"></span>
                         <span class="absolute -bottom-3.5 -left-3.5 w-6 h-6 rounded-full bg-editorial-coral shadow-sm"></span>
 
                         <div class="grid grid-cols-2 gap-6">
-                            <div class="bg-white p-7 rounded-2xl shadow-editorial border border-black/5">
+                            <div class="bg-white p-7 rounded-2xl border border-slate-300 shadow-md">
                                 <div class="font-serif text-4xl font-bold text-editorial-ink">250+</div>
                                 <div class="text-sm text-editorial-muted mt-1.5">Websites & Apps Fixed</div>
                             </div>
-                            <div class="bg-white p-7 rounded-2xl shadow-editorial border border-black/5">
+                            <div class="bg-white p-7 rounded-2xl border border-slate-300 shadow-md">
                                 <div class="font-serif text-4xl font-bold text-editorial-coral">24 hrs</div>
                                 <div class="text-sm text-editorial-muted mt-1.5">Avg. Bug Resolution</div>
                             </div>
-                            <div class="bg-white p-7 rounded-2xl shadow-editorial border border-black/5">
+                            <div class="bg-white p-7 rounded-2xl border border-slate-300 shadow-md">
                                 <div class="font-serif text-4xl font-bold text-editorial-ink">100%</div>
                                 <div class="text-sm text-editorial-muted mt-1.5">OWASP Audit Coverage</div>
                             </div>
-                            <div class="bg-white p-7 rounded-2xl shadow-editorial border border-black/5">
+                            <div class="bg-white p-7 rounded-2xl border border-slate-300 shadow-md">
                                 <div class="font-serif text-4xl font-bold text-amber-500">40+</div>
                                 <div class="text-sm text-editorial-muted mt-1.5">Custom AI Agents Live</div>
                             </div>
                         </div>
 
-                        <div class="mt-6 bg-white p-6 rounded-2xl border border-black/5 shadow-sm flex items-center justify-between">
+                        <div class="mt-6 bg-white p-6 rounded-2xl border border-slate-300 shadow-md flex items-center justify-between">
                             <div class="flex items-center space-x-3.5">
                                 <span class="w-3.5 h-3.5 rounded-full bg-emerald-400"></span>
                                 <span class="text-base font-semibold text-editorial-ink">Accepting new Q4/Q1 engineering sprints</span>
@@ -728,7 +879,7 @@
                 </div>
 
                 <!-- Right Editorial Accordion -->
-                <div class="lg:col-span-6 space-y-6 bg-[#f7f0e2]/92 backdrop-blur-md p-8 sm:p-10 rounded-3xl border border-[#16375c]/15 shadow-editorial">
+                <div class="lg:col-span-6 space-y-6 bg-[#f7f0e2]/95 backdrop-blur-md p-8 sm:p-10 rounded-3xl component-card">
                     <span class="text-sm font-semibold uppercase tracking-widest text-editorial-coral">Why Lumivrai</span>
                     <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-editorial-ink leading-[1.32]">
                         True intelligence,<br>
@@ -739,7 +890,7 @@
                     </p>
 
                     <!-- Clean Elevated Accordion -->
-                    <div class="bg-white rounded-2xl p-7 shadow-editorial border border-black/5 divide-y divide-slate-100">
+                    <div class="bg-white rounded-2xl p-7 border border-slate-300 shadow-md divide-y divide-slate-200">
                         <div class="pb-5">
                             <button onclick="toggleAccordion(1)" class="w-full flex items-center justify-between text-left font-bold text-base sm:text-lg text-editorial-ink hover:text-editorial-coral transition cursor-pointer">
                                 <span>01. Senior Full-Stack & AI Engineers</span>
@@ -779,7 +930,7 @@
     <!-- Contact & Project Inquiry Section (Elevated Crisp White Card over Botanical Tapestry) -->
     <section id="contact" class="py-24 bg-[#f7f0e2]/55 backdrop-blur-[2px] border-t-2 border-[#091d36]/15">
         <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
-            <div class="bg-white/95 backdrop-blur-md rounded-3xl p-8 sm:p-12 lg:p-16 border border-[#16375c]/15 shadow-editorial relative">
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl p-8 sm:p-12 lg:p-16 component-card relative">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
                     
                     <div class="lg:col-span-5 space-y-6">
@@ -812,17 +963,17 @@
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                 <div>
                                     <label class="block text-sm font-semibold text-editorial-ink mb-2">Your Name</label>
-                                    <input type="text" name="name" required placeholder="Aarav Verma" class="w-full px-4 py-3.5 rounded-xl border border-slate-200 text-base focus:outline-none focus:border-editorial-ink">
+                                    <input type="text" name="name" required placeholder="Aarav Verma" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 shadow-2xs text-base focus:outline-none focus:border-editorial-ink">
                                 </div>
                                 <div>
                                     <label class="block text-sm font-semibold text-editorial-ink mb-2">Work Email</label>
-                                    <input type="email" name="email" required placeholder="aarav@company.com" class="w-full px-4 py-3.5 rounded-xl border border-slate-200 text-base focus:outline-none focus:border-editorial-ink">
+                                    <input type="email" name="email" required placeholder="aarav@company.com" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 shadow-2xs text-base focus:outline-none focus:border-editorial-ink">
                                 </div>
                             </div>
 
                             <div>
                                 <label class="block text-sm font-semibold text-editorial-ink mb-2">Service Needed</label>
-                                <select id="contact-service-select" name="service" class="w-full px-4 py-3.5 rounded-xl border border-slate-200 text-base focus:outline-none focus:border-editorial-ink bg-white">
+                                <select id="contact-service-select" name="service" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 shadow-2xs text-base focus:outline-none focus:border-editorial-ink bg-white">
                                     <option value="Website Fixes & Debugging">Website Fixes & Debugging</option>
                                     <option value="Website Improvements & UX">Website Improvements & Performance</option>
                                     <option value="Custom LLM Integration">Custom LLM Integration</option>
@@ -834,7 +985,7 @@
 
                             <div>
                                 <label class="block text-sm font-semibold text-editorial-ink mb-2">Project Details</label>
-                                <textarea name="details" rows="4" required placeholder="Describe the bugs, AI features, or security analysis you need..." class="w-full px-4 py-3.5 rounded-xl border border-slate-200 text-base focus:outline-none focus:border-editorial-ink"></textarea>
+                                <textarea name="details" rows="4" required placeholder="Describe the bugs, AI features, or security analysis you need..." class="w-full px-4 py-3.5 rounded-xl border border-slate-300 shadow-2xs text-base focus:outline-none focus:border-editorial-ink"></textarea>
                             </div>
 
                             <button type="submit" id="contact-submit-btn" class="w-full py-4 rounded-xl bg-editorial-yellow hover:bg-editorial-yellowHover text-editorial-ink font-semibold text-base shadow-sm transition cursor-pointer flex items-center justify-center gap-2">
@@ -850,14 +1001,22 @@
     <!-- Minimalist Royal Navy Footer -->
     <footer class="bg-[#091d36] text-[#d5dfec] py-14 border-t-4 border-[#183a61]">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 flex flex-col sm:flex-row justify-between items-center gap-6">
-            <div class="flex items-center space-x-3">
-                <div class="relative flex items-center">
-                    <span class="w-5 h-5 rounded-full bg-[#f7f0e2] inline-block"></span>
-                    <span class="w-5 h-5 rounded-full border-2 border-[#f7f0e2] bg-[#183a61] -ml-2 inline-block"></span>
+            <a href="#" class="logo-group flex items-center space-x-2.5 group">
+                <div class="trident-logo-wrap w-9 h-9">
+                    <span class="trident-hover-aura absolute inset-0 rounded-full bg-amber-400/25 blur-sm pointer-events-none"></span>
+                    <svg viewBox="0 0 80 84" fill="none" xmlns="http://www.w3.org/2000/svg" class="trident-svg w-8 h-9 overflow-visible">
+                        <path d="M40 4 L47.5 23 L43.5 21.5 L43.5 53 L36.5 53 L36.5 21.5 L32.5 23 Z" fill="url(#tridentGold)"/>
+                        <path d="M40 9.5 L44.2 20.2 L41.5 19.4 L41.5 51 L38.5 51 L38.5 19.4 L35.8 20.2 Z" fill="url(#tridentTeal)"/>
+                        <path d="M17 15 L23.5 31 L20.5 30.5 C20.5 41 26.5 46.5 36.5 47.5 L36.5 53 C28 53 23 56 21 59.5 C20.5 53.5 16.5 49.5 11.5 47.5 C14.5 43.5 16 37 15.5 29.5 L12.5 31 Z" fill="url(#tridentGold)"/>
+                        <path d="M63 15 L56.5 31 L59.5 30.5 C59.5 41 53.5 46.5 43.5 47.5 L43.5 53 C52 53 57 56 59 59.5 C59.5 53.5 63.5 49.5 68.5 47.5 C65.5 43.5 64 37 64.5 29.5 L67.5 31 Z" fill="url(#tridentGold)"/>
+                        <path d="M35 53 L45 53 L43.5 59 L46 62.5 L40 76 L34 62.5 L36.5 59 Z" fill="url(#tridentGold)"/>
+                        <path class="lightning-bolt lightning-bolt-1" d="M36 2 L28 16 L34 22 L19 36 L27 45 L14 55" stroke="#FFF59D" stroke-width="2" stroke-linecap="round"/>
+                        <path class="lightning-bolt lightning-bolt-2" d="M45 6 L55 19 L49 26 L66 37 L57 47 L67 57" stroke="#FFD54F" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
                 </div>
-                <span class="font-serif font-bold text-[#f7f0e2] text-xl">Lumivrai</span>
+                <span class="font-serif font-bold text-[#f7f0e2] group-hover:text-amber-200 transition-colors text-xl">Lumivrai</span>
                 <span class="text-sm text-[#a6b8cf]">&copy; 2026 All rights reserved.</span>
-            </div>
+            </a>
 
             <div class="flex flex-wrap justify-center items-center gap-6 text-sm font-medium">
                 <a href="mailto:lumivraiservices@gmail.com" class="hover:text-white transition flex items-center gap-1.5">
@@ -875,15 +1034,15 @@
     </footer>
 
     <!-- Floating Quick WhatsApp Action Button -->
-    <a href="https://wa.me/919554103029?text=Hi%20Lumivrai%2C%20I%20want%20to%20inquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="fixed bottom-6 left-6 z-40 flex items-center gap-2.5 bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 group">
-        <i class="fa-brands fa-whatsapp text-xl"></i>
-        <span class="text-sm font-semibold hidden sm:inline">Chat on WhatsApp</span>
+    <!-- Floating Quick WhatsApp Action Button (Compact Icon-Only, Non-Overlapping) -->
+    <a href="https://wa.me/919554103029?text=Hi%20Lumivrai%2C%20I%20want%20to%20inquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" class="fixed bottom-6 right-6 z-40 w-14 h-14 flex items-center justify-center bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
     </a>
 
     <!-- Interactive Service Details / Quote Modal -->
     <div id="service-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative">
-            <button onclick="closeModal()" aria-label="Close modal" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-editorial-ink flex items-center justify-center cursor-pointer text-sm">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border-2 border-slate-300 relative">
+            <button onclick="closeModal()" aria-label="Close modal" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 text-editorial-ink flex items-center justify-center cursor-pointer text-sm">
                 <i class="fa-solid fa-xmark"></i>
             </button>
             
@@ -1244,32 +1403,35 @@
                     }
                 }
             } catch (_) {
-                // Static hosting (Vercel/GitHub Pages) - proceed to silent FormSubmit relay
+                // Backend unavailable on static hosting; proceed to silent relay
             }
 
-            // 2. Silent AJAX Email Relay via FormSubmit (No page redirect, no mailto popup)
+            // 2. Silent AJAX Email Relay via FormSubmit (Using FormData to avoid CORS Preflight block)
             if (!sentSilently) {
                 try {
+                    const formData = new FormData();
+                    formData.append('name', name);
+                    formData.append('email', email);
+                    formData.append('_replyto', email);
+                    formData.append('service', service);
+                    formData.append('message', details);
+                    formData.append('_subject', subject);
+                    formData.append('_template', 'table');
+                    formData.append('_captcha', 'false');
+
                     const relayRes = await fetch(`https://formsubmit.co/ajax/${targetEmail}`, {
                         method: 'POST',
                         headers: {
-                            'Content-Type': 'application/json',
                             'Accept': 'application/json'
                         },
-                        body: JSON.stringify({
-                            name,
-                            email,
-                            _replyto: email,
-                            service,
-                            message: details,
-                            _subject: subject,
-                            _template: 'table',
-                            _captcha: 'false'
-                        })
+                        body: formData
                     });
 
                     if (relayRes.ok) {
-                        sentSilently = true;
+                        const relayData = await relayRes.json();
+                        if (relayData.success === 'true' || relayData.success === true) {
+                            sentSilently = true;
+                        }
                     }
                 } catch (_) {
                     // Network offline fallback handled below
